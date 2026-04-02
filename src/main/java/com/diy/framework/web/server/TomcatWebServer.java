@@ -1,5 +1,6 @@
 package com.diy.framework.web.server;
 
+import com.diy.framework.web.DispatcherServlet;
 import org.apache.catalina.Context;
 import org.apache.catalina.LifecycleException;
 import org.apache.catalina.startup.Tomcat;
@@ -39,6 +40,8 @@ public class TomcatWebServer {
         final String absoluteResourcesPath = new File(resourcesPath).getAbsolutePath();
 
         final Context context = this.tomcat.addWebapp("/", absoluteResourcesPath);
+        Tomcat.addServlet(context, "dispatcherServlet", new DispatcherServlet());
+        context.addServletMappingDecoded("/*", "dispatcherServlet");
 
         setServerResources(context);
     }
