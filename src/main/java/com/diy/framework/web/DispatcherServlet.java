@@ -32,6 +32,11 @@ public class DispatcherServlet extends HttpServlet {
 
         Controller controller = controllerMap.get(key);
 
+        if (controller == null) {
+            req.getServletContext().getNamedDispatcher("jsp").forward(req, resp);
+            return;
+        }
+
         try {
             ModelAndView mav = controller.handleRequest(req, resp);
             render(mav, req, resp);

@@ -20,8 +20,8 @@ public class TomcatWebServer {
 
     public void start() {
         setServerContext();
-        startDaemonAwaitThread();
         startServerInternal();
+        startDaemonAwaitThread();
     }
 
     public void startServerInternal() {
@@ -42,7 +42,6 @@ public class TomcatWebServer {
         final Context context = this.tomcat.addWebapp("/", absoluteResourcesPath);
         Tomcat.addServlet(context, "dispatcherServlet", new DispatcherServlet());
         context.addServletMappingDecoded("/*", "dispatcherServlet");
-
         setServerResources(context);
     }
 

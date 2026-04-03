@@ -48,7 +48,7 @@ public class LectureController implements Controller {
         Lecture lecture = new Lecture();
         lecture.setId(++sequence);
         lecture.setName((String) params.get("name"));
-        lecture.setPrice((Long) params.get("price"));
+        lecture.setPrice(Long.parseLong(params.get("price").toString()));
 
         lectureRepository.put(lecture.getId(), lecture);
         return new ModelAndView("redirect:/lectures");
@@ -60,7 +60,7 @@ public class LectureController implements Controller {
         Lecture lecture = new Lecture();
         lecture.setId(id);
         lecture.setName((String) params.get("name"));
-        lecture.setPrice((Long) params.get("price"));
+        lecture.setPrice(Long.parseLong(params.get("price").toString()));
 
         lectureRepository.put(id, lecture);
         return new ModelAndView("redirect:/lectures");

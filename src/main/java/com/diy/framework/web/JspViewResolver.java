@@ -4,7 +4,7 @@ import com.diy.framework.web.mvc.view.JspView;
 import com.diy.framework.web.mvc.view.View;
 
 public class JspViewResolver implements ViewResolver {
-    private static final String PREFIX = "/WEB-INF/views/";
+    private static final String PREFIX = "/";
     private static final String SUFFIX = ".jsp";
 
     @Override
